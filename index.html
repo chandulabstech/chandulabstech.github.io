@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#07070e">
 <meta property="og:title" content="ChanduLabs — Idea to Reality">
 <meta property="og:description" content="Private, offline-first intelligent products, built in India.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a14'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23ff4678'/%3E%3Ccircle cx='24' cy='37' r='12' fill='%233c78ff' style='mix-blend-mode:screen'/%3E%3Ccircle cx='40' cy='37' r='12' fill='%2328dcaa' style='mix-blend-mode:screen'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='12,27 50,50 50,95 12,73' fill='%23fff'/%3E%3Cpolygon points='88,27 50,50 50,95 88,73' fill='%237882b9'/%3E%3Cpolygon points='50,5 88,27 50,50 12,27' fill='%23ff6a3d'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#07070e;--panel:#0e0e1a;--line:rgba(255,255,255,.08);--tx:#f4f4fa;--mut:#9a9ab4;--pink:#ff4678;--blue:#3c78ff;--green:#28dcaa;--max:1120px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,11 +20,7 @@ a{color:inherit;text-decoration:none}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:rgba(7,7,14,.6);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:18px}
-.mark{width:26px;height:26px;position:relative;isolation:isolate}
-.mark i{position:absolute;width:15px;height:15px;border-radius:50%;mix-blend-mode:screen}
-.mark i:nth-child(1){background:var(--pink);left:5.5px;top:0}
-.mark i:nth-child(2){background:var(--blue);left:0;top:9px}
-.mark i:nth-child(3){background:var(--green);left:11px;top:9px}
+.mark{width:28px;height:28px;stroke:#07070e;stroke-width:2.2;stroke-linejoin:round}
 nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mut)}
 nav ul a:hover{color:var(--tx)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s}
@@ -33,12 +29,16 @@ nav ul a:hover{color:var(--tx)}
 .nbtn{padding:8px 16px;font-size:14px}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
-.lights{position:absolute;right:max(-200px,calc(50% - 700px));top:50%;width:640px;height:640px;transform:translateY(-50%);pointer-events:none;isolation:isolate}
-.lights i{position:absolute;width:360px;height:360px;border-radius:50%;mix-blend-mode:screen;filter:blur(2px);opacity:.92;animation:float 14s ease-in-out infinite}
-.lights i:nth-child(1){background:radial-gradient(circle at 50% 50%,#ff4678 55%,#ff467800 72%);left:140px;top:10px}
-.lights i:nth-child(2){background:radial-gradient(circle at 50% 50%,#3c78ff 55%,#3c78ff00 72%);left:20px;top:200px;animation-delay:-4s;animation-direction:reverse}
-.lights i:nth-child(3){background:radial-gradient(circle at 50% 50%,#28dcaa 55%,#28dcaa00 72%);left:260px;top:200px;animation-delay:-8s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-22px) scale(1.04)}66%{transform:translate(-16px,14px) scale(.97)}}
+.hero3d{position:absolute;right:max(0px,calc(50% - 560px));top:50%;width:min(480px,42vw);transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 40px 80px rgba(255,106,61,.25))}
+.hero3d svg{width:100%;height:auto;overflow:visible;stroke:#07070e;stroke-width:1;stroke-linejoin:round;animation:bob 7s ease-in-out infinite}
+.hero3d .ct{animation:lift 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(.6deg)}}
+@keyframes lift{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-14px)}}
+.hero3d .ring{position:absolute;inset:-14%;border:1px dashed rgba(255,255,255,.14);border-radius:50%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.appic{display:block;position:relative;width:46px;height:46px;border-radius:12px;background:#0a0a14;margin-bottom:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1);isolation:isolate}
+.appic i{position:absolute;width:19px;height:19px;border-radius:50%;mix-blend-mode:screen}
+.appic i:nth-child(1){background:#ff4678;left:13.5px;top:6px}.appic i:nth-child(2){background:#3c78ff;left:7px;top:17px}.appic i:nth-child(3){background:#28dcaa;left:20px;top:17px}
 .glow{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(110,100,255,.14),transparent 60%);pointer-events:none}
 .hero .txt{position:relative;max-width:640px}
 .eyebrow{display:inline-block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:22px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
@@ -111,7 +111,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
  nav ul{display:none}
  .card.big,.two,.pillars,.founder,.road{grid-template-columns:1fr}
  .road:before{display:none}.step{padding-bottom:20px}
- .lights{opacity:.5;right:-260px;width:520px;height:520px;transform:translateY(-50%) scale(.8)}
+ .hero3d{opacity:.35;right:-60px;width:300px}
  .eyebrow{letter-spacing:.08em;font-size:11px;line-height:1.5;border-radius:16px}.hero .txt{max-width:100%}.mail{font-size:20px;word-break:break-all}
  section{padding:84px 0}.phone{margin-top:20px}.founder{padding:30px;gap:24px}.av{width:100px;height:100px;font-size:38px}
 }
@@ -120,14 +120,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 </head>
 <body>
 <nav><div class="wrap">
- <a class="brand" href="#top"><span class="mark"><i></i><i></i><i></i></span>ChanduLabs</a>
+ <a class="brand" href="#top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="12,27 50,50 50,95 12,73" fill="#fff"/><polygon points="88,27 50,50 50,95 88,73" fill="#7882b9"/><polygon points="50,5 88,27 50,50 12,27" fill="#ff6a3d"/></svg><span>Chandu<span style="font-weight:300;color:var(--mut)">Labs</span></span></a>
  <ul><li><a href="#products">Products</a></li><li><a href="#approach">Approach</a></li><li><a href="#areas">Research</a></li><li><a href="#founder">Founder</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
  <a class="btn pri nbtn" href="#contact">Get in touch</a>
 </div></nav>
 
 <header class="hero" id="top">
  <div class="glow"></div>
- <div class="lights"><i></i><i></i><i></i></div>
+ <div class="hero3d"><div class="ring"></div><svg class="" viewBox="0 0 100 100" aria-hidden="true"><polygon class="cl" points="12,27 50,50 50,95 12,73" fill="#fff"/><polygon class="cr" points="88,27 50,50 50,95 88,73" fill="#7882b9"/><polygon class="ct" points="50,5 88,27 50,50 12,27" fill="#ff6a3d"/></svg></div>
  <div class="wrap"><div class="txt">
   <span class="eyebrow">Independent technology &amp; research lab · India</span>
   <h1>Idea to <span class="grad">Reality.</span></h1>
@@ -142,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
  <div class="prods">
   <article class="card big rv" style="--c:#7b5cff">
    <div>
-    <span class="tag"><span class="dot"></span>Project 01 · Available now · Android</span>
+    <div class="appic"><i></i><i></i><i></i></div><span class="tag"><span class="dot"></span>Project 01 · Available now · Android</span>
     <h3>Smart Album</h3>
     <p>A beautiful gallery that understands your photos — without ever uploading them. Search in plain words, find people, and browse by years, months and days.</p>
     <ul class="feat"><li>On-device AI search, faces and text recognition</li><li>Videos, folders and a locked private space</li><li>Free and open source (GPL-3.0), no ads, no tracking</li></ul>
