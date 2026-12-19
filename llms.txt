@@ -7,8 +7,8 @@ ChanduLabs is not yet a registered company. Contact: Chandulabs.tech@gmail.com
 ## Products
 
 - [Smart Album](https://github.com/chandulabstech/smart-album): Free, open-source (GPL-3.0) Android gallery app. On-device AI search, face grouping and text recognition. Photos are never uploaded. Version 1.1 released (analyses photos in the background, checks for updates). Download: https://github.com/chandulabstech/smart-album/releases/latest
-- Paperly (in development): Offline PDF tools such as merge, split and compress, running entirely on the device.
 - SONA (research): Real-time offline speech translation through ordinary Bluetooth earbuds. Telugu, English and Hindi first, Android first.
+- Paperly (in development): Offline PDF tools such as merge, split and compress, running entirely on the device.
 
 ## Focus areas
 
