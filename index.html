@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChanduLabs — Idea to Reality</title>
+<meta name="description" content="ChanduLabs is an independent technology and research lab building private, offline-first intelligent products. Home of Smart Album, Paperly and SONA.">
+<meta name="theme-color" content="#07070e">
+<meta property="og:title" content="ChanduLabs — Idea to Reality">
+<meta property="og:description" content="Private, offline-first intelligent products, built in India.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a14'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23ff4678'/%3E%3Ccircle cx='24' cy='37' r='12' fill='%233c78ff' style='mix-blend-mode:screen'/%3E%3Ccircle cx='40' cy='37' r='12' fill='%2328dcaa' style='mix-blend-mode:screen'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07070e;--panel:#0e0e1a;--line:rgba(255,255,255,.08);--tx:#f4f4fa;--mut:#9a9ab4;--pink:#ff4678;--blue:#3c78ff;--green:#28dcaa;--max:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:rgba(7,7,14,.6);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:18px}
+.mark{width:26px;height:26px;position:relative;isolation:isolate}
+.mark i{position:absolute;width:15px;height:15px;border-radius:50%;mix-blend-mode:screen}
+.mark i:nth-child(1){background:var(--pink);left:5.5px;top:0}
+.mark i:nth-child(2){background:var(--blue);left:0;top:9px}
+.mark i:nth-child(3){background:var(--green);left:11px;top:9px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.pri{background:#fff;color:#0a0a14}.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,255,255,.18)}
+.btn.sec{border:1px solid rgba(255,255,255,.22);color:var(--tx)}.btn.sec:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.nbtn{padding:8px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.lights{position:absolute;right:max(-200px,calc(50% - 700px));top:50%;width:640px;height:640px;transform:translateY(-50%);pointer-events:none;isolation:isolate}
+.lights i{position:absolute;width:360px;height:360px;border-radius:50%;mix-blend-mode:screen;filter:blur(2px);opacity:.92;animation:float 14s ease-in-out infinite}
+.lights i:nth-child(1){background:radial-gradient(circle at 50% 50%,#ff4678 55%,#ff467800 72%);left:140px;top:10px}
+.lights i:nth-child(2){background:radial-gradient(circle at 50% 50%,#3c78ff 55%,#3c78ff00 72%);left:20px;top:200px;animation-delay:-4s;animation-direction:reverse}
+.lights i:nth-child(3){background:radial-gradient(circle at 50% 50%,#28dcaa 55%,#28dcaa00 72%);left:260px;top:200px;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-22px) scale(1.04)}66%{transform:translate(-16px,14px) scale(.97)}}
+.glow{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(110,100,255,.14),transparent 60%);pointer-events:none}
+.hero .txt{position:relative;max-width:640px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:22px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+h1{font-size:clamp(46px,8vw,96px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.grad{background:linear-gradient(95deg,var(--pink),#ffb15c 35%,var(--green) 70%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:26px;font-size:clamp(17px,2vw,21px);color:var(--mut);max-width:540px}
+.cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:2px solid rgba(255,255,255,.25);border-radius:12px}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+/* sections */
+section{padding:120px 0;position:relative}
+.kick{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;line-height:1.08;font-weight:800;max-width:780px}
+.sub{color:var(--mut);margin-top:18px;font-size:19px;max-width:640px}
+/* products */
+.prods{display:grid;gap:24px;margin-top:60px}
+.card{position:relative;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));padding:42px;overflow:hidden;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.card:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-160px;background:var(--c);opacity:.18;filter:blur(70px);transition:opacity .35s}
+.card:hover:before{opacity:.3}
+.card.big{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);margin-bottom:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.dot.soon{background:#ffb15c;box-shadow:0 0 10px #ffb15c}
+.card h3{font-size:34px;letter-spacing:-.02em;margin-bottom:10px}
+.card p{color:var(--mut);font-size:17px;max-width:520px}
+.feat{list-style:none;margin-top:22px;display:grid;gap:10px;font-size:15.5px}
+.feat li{display:flex;gap:10px;color:#d6d6e8}.feat li:before{content:"✓";color:var(--green);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* phone mock */
+.phone{width:230px;aspect-ratio:9/18.5;margin:0 auto;border-radius:36px;border:6px solid #1c1c2e;background:#0a0a14;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;transform:rotate(4deg);transition:transform .5s}
+.card:hover .phone{transform:rotate(0)}
+.phone .ti{position:absolute;left:16px;top:34px;font-weight:800;font-size:24px}
+.phone .seg{position:absolute;left:16px;right:16px;top:80px;height:26px;border-radius:9px;background:rgba(255,255,255,.08)}
+.phone .grid{position:absolute;left:12px;right:12px;top:122px;bottom:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.phone .grid b{border-radius:5px;background:linear-gradient(135deg,var(--a),var(--b))}
+.phone .bar{position:absolute;left:30px;right:30px;bottom:14px;height:42px;border-radius:21px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+/* about / pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.pil{padding:34px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
+.pil .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:20px;background:linear-gradient(135deg,var(--a),var(--b))}
+.pil h4{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}.pil p{color:var(--mut);font-size:16px}
+/* areas */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.chip{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:16px;transition:all .25s}
+.chip:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;margin-top:50px;padding:44px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(60,120,255,.1),rgba(255,70,120,.08))}
+.av{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:800;background:radial-gradient(circle at 30% 25%,#5c8aff,#7b3fe4 60%,#2a1f7a);box-shadow:0 0 60px rgba(100,90,255,.45)}
+.founder h4{font-size:28px;letter-spacing:-.02em}.founder .role{color:var(--mut);margin:2px 0 14px}.founder p{color:#cfcfe4;max-width:620px}
+/* roadmap */
+.road{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.road:before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--green),var(--blue),var(--pink),transparent)}
+.step{position:relative;padding-top:42px;padding-right:20px}
+.step:before{content:"";position:absolute;top:2px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.step.now:before{background:var(--c);box-shadow:0 0 0 6px rgba(40,220,170,.18)}
+.step b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.step h5{font-size:19px;margin-bottom:6px}.step p{color:var(--mut);font-size:15px}
+/* contact */
+.contact{text-align:center;padding:140px 0}
+.contact h2{margin:0 auto}.contact .sub{margin:20px auto 0}
+.mail{display:inline-block;margin-top:34px;font-size:clamp(22px,4vw,38px);font-weight:700;letter-spacing:-.02em}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ nav ul{display:none}
+ .card.big,.two,.pillars,.founder,.road{grid-template-columns:1fr}
+ .road:before{display:none}.step{padding-bottom:20px}
+ .lights{opacity:.5;right:-260px;width:520px;height:520px;transform:translateY(-50%) scale(.8)}
+ section{padding:84px 0}.phone{margin-top:20px}.founder{padding:30px;gap:24px}.av{width:100px;height:100px;font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><span class="mark"><i></i><i></i><i></i></span>ChanduLabs</a>
+ <ul><li><a href="#products">Products</a></li><li><a href="#approach">Approach</a></li><li><a href="#areas">Research</a></li><li><a href="#founder">Founder</a></li><li><a href="#roadmap">Roadmap</a></li></ul>
+ <a class="btn pri nbtn" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="glow"></div>
+ <div class="lights"><i></i><i></i><i></i></div>
+ <div class="wrap"><div class="txt">
+  <span class="eyebrow">Independent technology &amp; research lab · India</span>
+  <h1>Idea to <span class="grad">Reality.</span></h1>
+  <p class="lead">We build intelligent products that run on your own device — private by design, useful without the internet, and free to the people who need them.</p>
+  <div class="cta"><a class="btn pri" href="#products">Explore our products</a><a class="btn sec" href="#contact">Work with us</a></div>
+ </div></div>
+ <div class="scroll"></div>
+</header>
+
+<section id="products"><div class="wrap">
+ <div class="rv"><div class="kick">Products</div><h2>Real tools. Built to work offline.</h2><p class="sub">One shipped, two in the lab. Every product starts from the same rule: your data stays with you.</p></div>
+ <div class="prods">
+  <article class="card big rv" style="--c:#7b5cff">
+   <div>
+    <span class="tag"><span class="dot"></span>Project 01 · Available now · Android</span>
+    <h3>Smart Album</h3>
+    <p>A beautiful gallery that understands your photos — without ever uploading them. Search in plain words, find people, and browse by years, months and days.</p>
+    <ul class="feat"><li>On-device AI search, faces and text recognition</li><li>Videos, folders and a locked private space</li><li>Free and open source (GPL-3.0), no ads, no tracking</li></ul>
+    <div class="cta"><a class="btn pri" href="https://github.com/chandulabstech/smart-album/releases/tag/v1.0">Download v1.0</a><a class="btn sec" href="https://github.com/chandulabstech/smart-album">View source</a></div>
+   </div>
+   <div class="phone"><div class="ti">Photos</div><div class="seg"></div>
+    <div class="grid">
+     <b style="--a:#ff8a5c;--b:#ff4678"></b><b style="--a:#3c78ff;--b:#7b5cff"></b><b style="--a:#28dcaa;--b:#3c78ff"></b>
+     <b style="--a:#ffb15c;--b:#ff8a5c"></b><b style="--a:#7b5cff;--b:#ff4678"></b><b style="--a:#3c78ff;--b:#28dcaa"></b>
+     <b style="--a:#ff4678;--b:#ffb15c"></b><b style="--a:#28dcaa;--b:#7b5cff"></b><b style="--a:#ffb15c;--b:#3c78ff"></b>
+     <b style="--a:#7b5cff;--b:#28dcaa"></b><b style="--a:#ff8a5c;--b:#7b5cff"></b><b style="--a:#3c78ff;--b:#ff4678"></b>
+    </div><div class="bar"></div></div>
+  </article>
+  <div class="two">
+   <article class="card rv" style="--c:#ffb15c">
+    <span class="tag"><span class="dot soon"></span>Project 02 · In development</span>
+    <h3>Paperly</h3>
+    <p>Everyday PDF tools — merge, split, compress and more — running entirely on your device. No uploads, no sign-up, no cost.</p>
+   </article>
+   <article class="card rv" style="--c:#28dcaa">
+    <span class="tag"><span class="dot soon"></span>Project 03 · Research · Android first</span>
+    <h3>SONA</h3>
+    <p>Real-time speech translation that works offline with ordinary Bluetooth earbuds. Telugu, English and Hindi first, more languages to follow.</p>
+   </article>
+  </div>
+ </div>
+</div></section>
+
+<section id="approach"><div class="wrap">
+ <div class="rv"><div class="kick">Approach</div><h2>Technology that respects the person using it.</h2></div>
+ <div class="pillars">
+  <div class="pil rv" style="--a:#7b5cff;--b:#3c78ff"><div class="ic">🔒</div><h4>Private by design</h4><p>Processing happens on your device. Your photos, voice and documents are never sent to our servers — because we don't run any for them.</p></div>
+  <div class="pil rv" style="--a:#28dcaa;--b:#3c78ff"><div class="ic">📡</div><h4>Offline-first</h4><p>If it needs the internet to work, we haven't finished building it. Great tools should work on a train, in a village, anywhere.</p></div>
+  <div class="pil rv" style="--a:#ff8a5c;--b:#ff4678"><div class="ic">🌱</div><h4>Open and accessible</h4><p>We publish our work openly and keep our tools free, so anyone can use, inspect and improve them.</p></div>
+ </div>
+</div></section>
+
+<section id="areas"><div class="wrap">
+ <div class="rv"><div class="kick">Research &amp; engineering</div><h2>Where software meets the physical world.</h2><p class="sub">ChanduLabs is a lab, not a one-product shop. Our work spans the full stack — from models to circuit boards.</p></div>
+ <div class="chips rv">
+  <span class="chip">Artificial intelligence &amp; machine learning</span><span class="chip">On-device speech &amp; vision</span><span class="chip">Software &amp; apps</span><span class="chip">Electronics &amp; PCB design</span><span class="chip">Robotics &amp; automation</span><span class="chip">ROS 2 &amp; intelligent systems</span><span class="chip">CAD &amp; 3D modelling</span><span class="chip">Algorithmic systems</span><span class="chip">Engineering R&amp;D</span>
+ </div>
+</div></section>
+
+<section id="founder"><div class="wrap">
+ <div class="rv"><div class="kick">Founder</div><h2>Built by an engineer who does both.</h2></div>
+ <div class="founder rv">
+  <div class="av">C</div>
+  <div><h4>Chandramohan Irri</h4><div class="role">Founder · Electrical engineering + software</div>
+   <p>Chandramohan started ChanduLabs to prove that an independent team in India can build its own intelligent products end to end — combining an electrical engineering foundation with modern software and AI.</p></div>
+ </div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+ <div class="rv"><div class="kick">Roadmap</div><h2>Where we're headed.</h2><p class="sub">Small, honest steps, in public.</p></div>
+ <div class="road rv">
+  <div class="step now" style="--c:#28dcaa"><b>Now</b><h5>Smart Album 1.0</h5><p>Released, free and open source.</p></div>
+  <div class="step" style="--c:#3c78ff"><b>Next</b><h5>Paperly</h5><p>Offline PDF tools for everyone.</p></div>
+  <div class="step" style="--c:#7b5cff"><b>Then</b><h5>SONA</h5><p>Offline translation through any earbuds.</p></div>
+  <div class="step" style="--c:#ff4678"><b>Long term</b><h5>A research lab</h5><p>A home for hardware, AI and robotics.</p></div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap rv">
+ <div class="kick">Contact</div><h2>Let's build something.</h2>
+ <p class="sub">Collaborations, feedback, press or just a hello — we read everything.</p>
+ <a class="mail grad" href="mailto:Chandulabs.tech@gmail.com">Chandulabs.tech@gmail.com</a>
+ <div class="cta" style="justify-content:center"><a class="btn sec" href="https://github.com/chandulabstech">GitHub · chandulabstech</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 ChanduLabs. Idea to Reality.</span><span>Made in India · Smart Album is licensed GPL-3.0</span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+const g=document.querySelector('.glow');
+addEventListener('pointermove',e=>{g.style.setProperty('--mx',e.clientX+'px');g.style.setProperty('--my',e.clientY+'px')});
+</script>
+</body>
+</html>
