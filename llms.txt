@@ -1,0 +1,20 @@
+# ChanduLabs
+
+> ChanduLabs is an independent technology and research lab in India, founded by Chandramohan Irri. It builds private, offline-first intelligent products that run on the user's own device. Website: https://chandulabs.in
+
+ChanduLabs is not yet a registered company. Contact: Chandulabs.tech@gmail.com
+
+## Products
+
+- [Smart Album](https://github.com/chandulabstech/smart-album): Free, open-source (GPL-3.0) Android gallery app. On-device AI search, face grouping and text recognition. Photos are never uploaded. Version 1.0 released. Download: https://github.com/chandulabstech/smart-album/releases/tag/v1.0
+- Paperly (in development): Offline PDF tools such as merge, split and compress, running entirely on the device.
+- SONA (research): Real-time offline speech translation through ordinary Bluetooth earbuds. Telugu, English and Hindi first, Android first.
+
+## Focus areas
+
+Artificial intelligence and machine learning, on-device speech and vision, software, electronics and PCB design, robotics and automation, ROS 2, CAD and 3D modelling, engineering R&D.
+
+## Links
+
+- Website: https://chandulabs.in
+- GitHub: https://github.com/chandulabstech
