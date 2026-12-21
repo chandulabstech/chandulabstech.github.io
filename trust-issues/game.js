@@ -4,6 +4,7 @@ const canvas = $('game'), g = canvas.getContext('2d');
 const touch = matchMedia('(pointer: coarse)').matches;
 const COOL = { anvil: 4, banana: 6, wind: 9, flip: 12 };
 const ROASTS = {
+  toilet: ['Death by toilet. Tell no one.', 'Flushed.'],
   spikes: ['Pointy things hurt. Who knew.', 'You sat on it.'],
   fall: ['Gravity: 1. You: 0.', 'Skill issue. Also floor issue.', 'The ground was right there.', 'Bold strategy.'],
   fake: ['You believed the floor?', 'That floor was a paid actor.', 'Never trust a sign.'],
@@ -135,7 +136,7 @@ function handle(m) {
 function startRound(m) {
   show(null);
   round = {
-    lv: level(m.level, m.seed), n: m.level, crumbling: new Map(), sprung: 0, troll: m.troll === myId, trollId: m.troll,
+    lv: level(m.level, m.seed), n: m.level, crumbling: new Map(), sprung: 0, used: new Map(), toilets: [], chickens: [], lag: 0, upside: 0, troll: m.troll === myId, trollId: m.troll,
     time: -m.countdown / 1000, end: m.length / 1000,
     p: body(60, C.FLOOR - C.H), spawn: 60, deadFor: 0, done: false, deaths: 0,
     others: {}, bananas: [], anvils: [], wind: 0, flip: 0, cam: 0, victim: 0,
@@ -249,6 +250,12 @@ function update(dt) {
     else a.y += 900 * dt;
   }
   r.anvils = r.anvils.filter((a) => a.y < 700);
+  r.lag = Math.max(0, r.lag - dt);
+  r.upside = Math.max(0, r.upside - dt);
+  for (const t of r.toilets) t.y += 700 * dt;
+  r.toilets = r.toilets.filter((t) => t.y < C.FLOOR - 10);
+  for (const c of r.chickens) c.x -= 200 * dt;
+  r.chickens = r.chickens.filter((c) => c.x > r.p.x - 500);
   if (r.troll) return;
   if (r.time < 0 || r.done) return;
 
@@ -268,6 +275,47 @@ function update(dt) {
     r.sent = r.time;
     send({ t: 'pos', x: Math.round(p.x), y: Math.round(p.y), dead: r.deadFor > 0 });
   }
+}
+
+// Joke traps go off when you get close, and reload after a few seconds.
+function gags(mid) {
+  const r = round, p = r.p;
+  r.lv.gags.forEach((q) => {
+    const near = q.type === 'toilet' ? mid > q.x - 90 && mid < q.x
+      : q.type === 'chicken' ? mid > q.x - 200 && mid < q.x
+      : overlap(p, { x: q.x - 18, y: C.FLOOR - 36, w: 36, h: 36 });
+    if (!near || r.time - r.used.get(q) < 6) return;
+    r.used.set(q, r.time);
+    if (q.type === 'toilet') { r.toilets.push({ x: q.x, y: 110 }); beep(900, 300, 0.45, 'sine', 0.15); }
+    if (q.type === 'chicken') { r.chickens.push({ x: q.x + 180 }); say('🐔 BAWK BAWK'); beep(700, 1100, 0.12); beep(900, 500, 0.3); }
+    if (q.type === 'lag') { r.lag = 2.2; send({ t: 'trust' }); beep(120, 90, 0.8); }
+    if (q.type === 'fakeflag') {
+      Object.assign(p, { vy: -800, slide: 0.55, push: -380, ground: false, coyote: 0 });
+      say('🚩 That flag was a LIE');
+      send({ t: 'trust' });
+      sfx.boom();
+    }
+    if (q.type === 'box') mystery();
+  });
+  for (const t of r.toilets) if (overlap(p, { x: t.x - 22, y: t.y, w: 44, h: 40 })) return die('toilet');
+  for (const c of r.chickens) {
+    if (!c.hit && overlap(p, { x: c.x - 15, y: C.FLOOR - 30, w: 30, h: 30 })) {
+      c.hit = true;
+      Object.assign(p, { vy: -350, slide: 0.45, push: -400, ground: false });
+      say('🐔 Bullied by a chicken');
+      sfx.slip();
+    }
+  }
+}
+
+function mystery() {
+  const r = round;
+  const prize = Math.floor(Math.random() * 4);
+  sfx.yay();
+  if (prize === 0) { r.upside = 4; say('🎁 Prize: the world is upside down'); }
+  if (prize === 1) flip(4);
+  if (prize === 2) { Object.assign(r.p, { vy: -1100, ground: false }); say('🎁 Prize: free flight!'); }
+  if (prize === 3) say('🎁 The box was empty. Just like your skills.');
 }
 
 // A crumbling platform drops half a second after you touch it, then comes back.
@@ -306,6 +354,8 @@ function check() {
       break;
     }
   }
+  gags(mid);
+  if (r.deadFor > 0) return;
   lv.buttons.forEach((b, i) => {
     if (p.ground && !r.pressed.has(i) && touching(b.x, 36, 16)) { r.pressed.add(i); send({ t: 'button' }); roast('button'); }
   });
@@ -395,6 +445,9 @@ function draw() {
   const v = r.troll ? victim() : null;
   const focus = r.troll ? (v ? v[1].x : 0) : r.deadFor > 0 ? r.deathX : r.p.x;
   r.cam += (Math.max(0, Math.min(focus - vw * 0.35, lv.end - vw)) - r.cam) * 0.15;
+  // Some levels (and unlucky boxes) show the world upside down or mirrored.
+  if (lv.theme.upside || r.upside > 0) { g.translate(0, ch); g.scale(1, -1); }
+  if (lv.theme.mirror) { g.translate(cw, 0); g.scale(-1, 1); }
   g.translate(0, (ch - 540 * scale) * 0.6);
   g.scale(scale, scale);
   g.translate(-r.cam, 0);
@@ -459,6 +512,15 @@ function draw() {
   text('🏆', lv.finish.x, 432, 56);
   text('real one', lv.finish.x, 370, 14);
 
+  for (const q of lv.gags) {
+    const ready = !(r.time - r.used.get(q) < 6);
+    if (q.type === 'box') text(ready ? '🎁' : '📦', q.x, C.FLOOR - 4, 30);
+    if (q.type === 'lag') text('⭐', q.x, C.FLOOR - 8, 28);
+    if (q.type === 'fakeflag') { rect(q.x, 370, 4, 70, '#eee'); rect(q.x + 4, 370, 34, 22, '#ff9f43'); }
+    if (q.type === 'chicken' && ready) text('🌽', q.x, C.FLOOR - 4, 22);
+  }
+  for (const t of r.toilets) text('🚽', t.x, t.y + 36, 44);
+  for (const c of r.chickens) text('🐔', c.x, C.FLOOR - 4, 34);
   for (const a of r.anvils) {
     if (a.wait > 0) text('⚠️', a.x, 120, 34);
     else text('🪨', a.x, a.y + 36, 48);
@@ -483,6 +545,11 @@ function draw() {
 
   // HUD, in screen pixels.
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // A completely fake "connection lost" screen. The game keeps running underneath.
+  if (r.lag > 0) {
+    rect(0, 0, cw, ch, '#000d');
+    text(r.lag > 0.6 ? '📶 Connection lost…' : 'jk 😂', cw / 2, ch / 2, 30);
+  }
   r.intro -= 1 / 60;
   if (r.intro > 0) {
     text(`LEVEL ${r.n}`, cw / 2, ch * 0.3, 26);

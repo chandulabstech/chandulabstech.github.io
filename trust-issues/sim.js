@@ -16,7 +16,9 @@
   const step = (x, y, w) => ({ x, y, w, h: 22 });
 
   const MIX = ['gap', 'gap', 'fake', 'steps', 'crumble'];
-  const NASTY = ['spikes', 'spikes', 'banana', 'spring', 'button', 'none'];
+  // Joke traps. None of them can block the route: they can all be waited out, jumped or survived.
+  const GAGS = ['toilet', 'chicken', 'box', 'lag', 'fakeflag'];
+  const NASTY = ['spikes', 'spikes', 'banana', 'spring', 'button', ...GAGS];
   // Each level takes the next theme; after the last one they repeat, harder.
   const THEMES = [
     { name: 'TRAINING (LOL)', sky: '#86cdfa', top: '#63c74d', dirt: '#8a5a44', ways: MIX, nasty: NASTY },
@@ -27,6 +29,10 @@
     { name: 'LIGHTS OUT', sky: '#3b2a5c', top: '#8f6bd1', dirt: '#2a1f40', ways: MIX, nasty: NASTY, dark: true },
     { name: 'BANANA REPUBLIC', sky: '#fff1a8', top: '#3fae5a', dirt: '#6b4a1f', ways: ['gap', 'fake', 'steps'], nasty: ['banana', 'banana', 'spring'] },
     { name: 'HURRICANE', sky: '#7b8fa6', top: '#4f9d8f', dirt: '#4a4a5a', ways: ['gap', 'steps', 'fake'], nasty: ['spikes', 'none', 'button'], gust: true },
+    { name: 'CHICKEN FARM 🐔', sky: '#bfe8ff', top: '#d9b44a', dirt: '#7a4b2a', ways: ['gap', 'fake'], nasty: ['chicken', 'chicken', 'box'] },
+    { name: 'TOILET STORM 🚽', sky: '#c9f2e9', top: '#ffffff', dirt: '#58a4a0', ways: ['gap', 'steps', 'fake'], nasty: ['toilet', 'toilet', 'lag'] },
+    { name: 'UPSIDE DOWN 🙃', sky: '#ffd1f0', top: '#ff6fb5', dirt: '#6d3b7a', ways: ['gap', 'fake', 'steps'], nasty: ['box', 'spikes', 'toilet'], upside: true },
+    { name: 'MIRROR WORLD 🪞', sky: '#cfd8ff', top: '#8fa0e8', dirt: '#3f4a7a', ways: ['gap', 'fake', 'crumble'], nasty: ['fakeflag', 'chicken', 'banana'], mirror: true },
   ];
   const themeOf = (n) => THEMES[(n - 1) % THEMES.length];
 
@@ -43,6 +49,7 @@
       ],
       fakes: [floor(1150, 120), floor(2900, 120), floor(4320, 110)],
       crumbles: [], spikes: [], springs: [],
+      gags: [{ type: 'chicken', x: 1620 }, { type: 'box', x: 2680 }, { type: 'toilet', x: 4190 }],
       signs: [
         { x: 1080, text: 'SAFE PATH →' }, { x: 2830, text: 'TRUST ME →' },
         { x: 4250, text: 'ALMOST THERE!' },
@@ -60,7 +67,7 @@
     const r = rng(n * 7919);
     const pick = (list) => list[Math.floor(r() * list.length)];
     const between = (a, b) => Math.round(a + r() * (b - a));
-    const lv = { solids: [], fakes: [], crumbles: [], spikes: [], springs: [], signs: [], bananas: [], buttons: [], checkpoints: [] };
+    const lv = { solids: [], fakes: [], crumbles: [], spikes: [], springs: [], signs: [], bananas: [], buttons: [], checkpoints: [], gags: [] };
     const theme = themeOf(n);
     const hard = Math.min(1, (n - 2) / 12);
     const chunks = Math.min(6 + Math.floor(n / 2), 16);
@@ -95,6 +102,7 @@
       if (nasty === 'banana') lv.bananas.push({ x: mid });
       if (nasty === 'spring') lv.springs.push({ x: mid });
       if (nasty === 'button') lv.buttons.push({ x: mid });
+      if (GAGS.includes(nasty)) lv.gags.push({ type: nasty, x: mid });
       ground(w);
     }
     x += between(90, 120);
@@ -110,7 +118,7 @@
     const W = 100, EDGE = 100, CLEAR = 100;
     const things = [
       ...lv.spikes.map((s) => [s.x, s.x + s.w]),
-      ...[...lv.bananas, ...lv.springs, ...lv.buttons, ...lv.checkpoints].map((o) => [o.x - 20, o.x + 40]),
+      ...[...lv.bananas, ...lv.springs, ...lv.buttons, ...lv.checkpoints, ...lv.gags].map((o) => [o.x - 20, o.x + 40]),
     ];
     const spots = [];
     for (const f of lv.solids) {
