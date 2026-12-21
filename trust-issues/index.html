@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trust Issues</title>
+<meta name="description" content="A ragebait race for 2-8 friends. The floor lies. So do your friends.">
+<meta property="og:title" content="Trust Issues 💀">
+<meta property="og:description" content="The floor lies. So do your friends. Play on phone or PC.">
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif; }
+  html, body { height: 100%; overflow: hidden; background: #1d1b3a; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; padding: 16px; background: #1d1b3af2; overflow: auto; touch-action: pan-y; z-index: 5; }
+  .hidden { display: none !important; }
+  h1 { font-size: clamp(32px, 9vw, 64px); color: #ffd23f; text-shadow: 0 5px 0 #ff5a5f; text-align: center; }
+  input { font-size: 20px; padding: 10px; border-radius: 12px; border: 0; text-align: center; width: 240px; max-width: 100%; }
+  button { font-size: 20px; padding: 10px 22px; border-radius: 14px; border: 0; background: #ffd23f; color: #1d1b3a; font-weight: bold; box-shadow: 0 4px 0 #0006; cursor: pointer; }
+  button.alt { background: #3ec1ff; }
+  button:disabled { opacity: .4; }
+  #players { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #players span { padding: 6px 12px; border-radius: 20px; color: #1d1b3a; font-weight: bold; }
+  #card { max-width: min(100%, 420px); max-height: 60vh; border-radius: 16px; }
+  .pad { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 12px; z-index: 3; }
+  .pad button { width: 76px; height: 76px; padding: 0; font-size: 30px; border-radius: 50%; background: #fffa; touch-action: none; }
+  #left { left: max(14px, env(safe-area-inset-left)); }
+  #right { right: max(14px, env(safe-area-inset-right)); }
+  #troll { position: fixed; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; z-index: 3; }
+  #troll button { background: #ff5a5f; color: #fff; font-size: 16px; padding: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="menu" class="screen">
+  <h1>TRUST ISSUES</h1>
+  <p>The floor lies. So do your friends.</p>
+  <input id="name" maxlength="12" placeholder="your nickname">
+  <input id="code" maxlength="4" placeholder="room code (to join)" autocapitalize="characters">
+  <button id="play">PLAY</button>
+  <p id="error"></p>
+</div>
+
+<div id="lobby" class="screen hidden">
+  <h1 id="roomcode"></h1>
+  <button id="invite" class="alt">📨 Invite friends</button>
+  <div id="players"></div>
+  <div class="row" style="align-items:center">
+    <button data-level="-5" class="alt">«</button>
+    <button data-level="-1" class="alt">◀</button>
+    <h2 id="level">LEVEL 1</h2>
+    <button data-level="1" class="alt">▶</button>
+    <button data-level="5" class="alt">»</button>
+  </div>
+  <button id="start">START</button>
+  <p id="waiting">Waiting for the host to start…</p>
+  <p>2–8 players. One of you is secretly awful (the Troll).</p>
+  <p>Room creator: keep this game open, or the room closes.</p>
+</div>
+
+<div id="over" class="screen hidden">
+  <canvas id="card" width="720" height="720"></canvas>
+  <div class="row">
+    <button id="share">📸 Share the shame</button>
+    <button id="again" class="alt">Back to room</button>
+  </div>
+</div>
+
+<div id="left" class="pad hidden"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+<div id="right" class="pad hidden"><button data-k="jump">⤒</button></div>
+<div id="troll" class="hidden">
+  <button data-trap="anvil">1 · 🪨 Anvil</button>
+  <button data-trap="banana">2 · 🍌 Banana</button>
+  <button data-trap="wind">3 · 💨 Wind</button>
+  <button data-trap="flip">4 · 🔄 Flip controls</button>
+  <button data-trap="next" class="next">👀 Next victim</button>
+</div>
+
+<script src="peerjs.min.js"></script>
+<script src="sim.js"></script>
+<script src="room.js"></script>
+<script src="net.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
