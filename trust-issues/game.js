@@ -51,6 +51,12 @@ $('play').onclick = () => {
   localStorage.name = $('name').value;
   $('error').textContent = 'Connecting…';
   $('play').disabled = true;
+  // Phones: go full screen and lock sideways where the browser allows it (Android). Others see the turn-your-phone screen.
+  if (touch && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+      .then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'))
+      .catch(() => {});
+  }
   if (net) net.close();
   net = Net.open({
     name: $('name').value,
@@ -144,7 +150,7 @@ function startRound(m) {
   };
   round.bananas = round.lv.bananas.map((b) => ({ ...b }));
   $('left').classList.toggle('hidden', !touch || round.troll);
-  $('right').classList.toggle('hidden', !touch || round.troll);
+  $('right').classList.add('hidden');
   $('troll').classList.toggle('hidden', !round.troll);
   // The gate after the doors is too tall to jump.
   round.wall = { x: round.lv.gate, y: -600, w: 20, h: 1040 };
@@ -242,7 +248,13 @@ function keyAt(x, y) {
 let jumpTap = -1e9;
 addEventListener('keydown', (e) => { if (round && KEYS[e.code] === 'jump' && !e.repeat) jumpTap = performance.now(); });
 document.querySelectorAll('[data-trap]').forEach((b) => (b.onpointerdown = () => useTrap(b.dataset.trap)));
-canvas.onpointerdown = () => haunt();
+// Phones: tap anywhere on the screen to jump (or to haunt, while you're a ghost).
+canvas.onpointerdown = (e) => {
+  e.preventDefault();
+  if (!round || round.troll) return;
+  if (round.deadFor > 0) return haunt();
+  if (touch) { jumpTap = performance.now(); if (navigator.vibrate) navigator.vibrate(12); }
+};
 
 // Ghosts get one prank per death.
 function haunt() {
@@ -285,8 +297,9 @@ function update(dt) {
     r.deadFor -= dt;
     if (r.deadFor <= 0) Object.assign(p, body(r.spawn, C.FLOOR - C.H));
   } else {
-    // A jump pressed just before landing still happens (quick taps on phones are easy to miss).
-    const jump = input.jump || performance.now() - jumpTap < 150;
+    // One tap = one jump (holding doesn't keep jumping). A tap just before landing still counts.
+    const jump = performance.now() - jumpTap < 150;
+    if (jump && (p.ground || p.coyote - dt > 0)) jumpTap = -1e9;
     const keys = r.flip > 0 ? { left: input.right, right: input.left, jump } : { left: input.left, right: input.right, jump };
     const wasGround = p.ground;
     r.knock = keys.jump && !r.held && wasGround;
@@ -587,12 +600,12 @@ function draw() {
   if (r.time < 0) text(String(Math.ceil(-r.time)), cw / 2, ch / 2, 90, '#ffd23f');
   if (r.msgFor > 0) text(r.msg, cw / 2, 66, Math.max(14, 24 * small), '#ffd23f');
   if (r.flip > 0) text('LEFT = RIGHT 🙃', cw / 2, 100, 20, '#ff5a5f');
+  if (touch && !r.troll && r.time < 6 && r.deadFor <= 0) text('👆 TAP ANYWHERE TO JUMP', cw / 2, ch * 0.3, 30);
   if (r.deadFor > 0 && !r.haunted && Object.keys(r.others).length) text(touch ? '👻 TAP to haunt the leader' : '👻 Press E to haunt the leader', cw / 2, ch * 0.3, 20);
   if (r.troll) {
     text(v ? `Watching: ${who(+v[0]).name}` : 'Waiting for victims…', cw / 2, 98, 18);
     document.querySelectorAll('#troll button[data-trap]').forEach((b) => (b.disabled = (r.cd[b.dataset.trap] || 0) > r.time));
   }
-  if (cw < ch) text('↻ turn your phone sideways', cw / 2, ch - 180, 18);
 }
 
 let last = performance.now();
