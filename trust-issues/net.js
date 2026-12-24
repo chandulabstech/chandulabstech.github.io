@@ -153,7 +153,7 @@ const Net = (() => {
   }
 
   // Main path: a game server close to the players. Falls back to peer-to-peer if it can't be reached.
-  const SERVER = 'wss://__SERVER__';
+  const SERVER = 'wss://trust-issues.chandulabs.workers.dev';
   function open(opts) {
     const { name, onMessage, onClose, onError } = opts;
     let ws, dead = false, joined = false, beat, seen = 0, fallback = null, tries = 0;
