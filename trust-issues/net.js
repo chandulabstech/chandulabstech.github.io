@@ -12,7 +12,7 @@ const Net = (() => {
     { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
   ] } };
 
-  function open({ name, code, onMessage, onClose, onError }) {
+  function openP2P({ name, code, onMessage, onClose, onError }) {
     let peer, dead = false, joined = false, local = null, conn = null, beat, timeout, relay = null, out = null;
     const links = new Set(), relays = [];
     const close = () => {
@@ -150,6 +150,37 @@ const Net = (() => {
     else hostRoom(0);
     addEventListener('pagehide', close, { once: true });
     return { send: (m) => { if (local) local.send(m); else if (out) out(m); }, close };
+  }
+
+  // Main path: a game server close to the players. Falls back to peer-to-peer if it can't be reached.
+  const SERVER = 'wss://__SERVER__';
+  function open(opts) {
+    const { name, onMessage, onClose, onError } = opts;
+    let ws, dead = false, joined = false, beat, seen = 0, fallback = null, tries = 0;
+    const close = () => { dead = true; clearInterval(beat); if (ws) ws.close(); if (fallback) fallback.close(); };
+    const send = (m) => ws && ws.readyState === 1 && ws.send(JSON.stringify(m));
+    const toP2P = () => { if (dead || joined || fallback) return; if (ws) { ws.onclose = null; ws.close(); } fallback = openP2P(opts); };
+    function connect() {
+      const code = opts.code || newCode();
+      ws = new WebSocket(SERVER + '/?room=' + code + (opts.code ? '' : '&create=1'));
+      const wait = setTimeout(toP2P, 5000);
+      ws.onopen = () => { clearTimeout(wait); send({ t: 'join', name }); };
+      ws.onmessage = (e) => {
+        let m; try { m = JSON.parse(e.data); } catch (err) { return; }
+        seen = Date.now();
+        if (m.t === 'taken' && tries++ < 5) { ws.onclose = null; return connect(); }
+        if (m.t === 'error' && !joined) { dead = true; return onError(m.text); }
+        if (!joined && m.t === 'you') {
+          joined = true;
+          beat = setInterval(() => { if (Date.now() - seen > 30000) { close(); onClose(); } else send({ t: 'ping' }); }, 3000);
+        }
+        if (m.t !== 'ping') onMessage(m);
+      };
+      ws.onclose = () => { clearTimeout(wait); if (dead) return; if (joined) { close(); onClose(); } else toP2P(); };
+    }
+    if (SERVER.includes('__')) fallback = openP2P(opts); else connect();
+    addEventListener('pagehide', close, { once: true });
+    return { send: (m) => (fallback ? fallback.send(m) : send(m)), close };
   }
 
   return { open };

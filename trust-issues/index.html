@@ -22,7 +22,10 @@
   #players span { padding: 6px 12px; border-radius: 20px; color: #1d1b3a; font-weight: bold; }
   #card { max-width: min(100%, 420px); max-height: 60vh; border-radius: 16px; }
   .pad { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 12px; z-index: 3; }
-  .pad button { width: 76px; height: 76px; padding: 0; font-size: 30px; border-radius: 50%; background: #fffa; touch-action: none; }
+  .pad { touch-action: none; padding: 10px; }
+  .pad button { width: 92px; height: 92px; padding: 0; font-size: 36px; border-radius: 50%; background: #fff8; color: #1d1b3a; box-shadow: 0 4px 0 #0005; touch-action: none; pointer-events: none; transition: transform .05s; }
+  .pad button.on { background: #ffd23f; transform: scale(.92) translateY(3px); box-shadow: 0 1px 0 #0005; }
+  #right button { width: 112px; height: 112px; font-size: 44px; }
   #left { left: max(14px, env(safe-area-inset-left)); }
   #right { right: max(14px, env(safe-area-inset-right)); }
   #troll { position: fixed; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; z-index: 3; }

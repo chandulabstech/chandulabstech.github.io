@@ -212,13 +212,35 @@ addEventListener('keydown', (e) => {
   if (round.troll && TRAP_KEYS[e.code]) { useTrap(TRAP_KEYS[e.code]); e.preventDefault(); }
 });
 addEventListener('keyup', (e) => { if (KEYS[e.code]) input[KEYS[e.code]] = false; });
-addEventListener('blur', () => (input.left = input.right = input.jump = false));
+addEventListener('blur', () => { fingers.clear(); input.left = input.right = input.jump = false; });
 addEventListener('contextmenu', (e) => e.preventDefault());
-document.querySelectorAll('[data-k]').forEach((b) => {
-  const set = (v) => (e) => { e.preventDefault(); input[b.dataset.k] = v; };
-  b.onpointerdown = set(true);
-  b.onpointerup = b.onpointercancel = b.onpointerleave = set(false);
+// Touch: every finger counts. Sliding between ◀ and ▶ switches direction without lifting.
+const fingers = new Map();
+function touchInput() {
+  const was = input.jump;
+  input.left = input.right = input.jump = false;
+  for (const k of fingers.values()) if (k) input[k] = true;
+  if (input.jump && !was) { jumpTap = performance.now(); if (navigator.vibrate) navigator.vibrate(12); }
+  document.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', input[b.dataset.k]));
+}
+function keyAt(x, y) {
+  const b = document.elementFromPoint(x, y);
+  if (b && b.dataset && b.dataset.k) return b.dataset.k;
+  // Near-misses on the move pad still count: left half of the pad is ◀, right half is ▶.
+  const pad = $('left').getBoundingClientRect();
+  if (!$('left').classList.contains('hidden') && y > pad.top - 50 && x < pad.right + 30) return x < (pad.left + pad.right) / 2 ? 'left' : 'right';
+  const jp = $('right').getBoundingClientRect();
+  if (!$('right').classList.contains('hidden') && y > jp.top - 50 && x > jp.left - 40) return 'jump';
+  return null;
+}
+['left', 'right'].forEach((id) => {
+  const pad = $(id);
+  pad.onpointerdown = (e) => { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (err) {} fingers.set(e.pointerId, keyAt(e.clientX, e.clientY)); touchInput(); };
+  pad.onpointermove = (e) => { if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, keyAt(e.clientX, e.clientY)); touchInput(); } };
+  pad.onpointerup = pad.onpointercancel = (e) => { fingers.delete(e.pointerId); touchInput(); };
 });
+let jumpTap = -1e9;
+addEventListener('keydown', (e) => { if (round && KEYS[e.code] === 'jump' && !e.repeat) jumpTap = performance.now(); });
 document.querySelectorAll('[data-trap]').forEach((b) => (b.onpointerdown = () => useTrap(b.dataset.trap)));
 canvas.onpointerdown = () => haunt();
 
@@ -263,7 +285,9 @@ function update(dt) {
     r.deadFor -= dt;
     if (r.deadFor <= 0) Object.assign(p, body(r.spawn, C.FLOOR - C.H));
   } else {
-    const keys = r.flip > 0 ? { left: input.right, right: input.left, jump: input.jump } : input;
+    // A jump pressed just before landing still happens (quick taps on phones are easy to miss).
+    const jump = input.jump || performance.now() - jumpTap < 150;
+    const keys = r.flip > 0 ? { left: input.right, right: input.left, jump } : { left: input.left, right: input.right, jump };
     const wasGround = p.ground;
     r.knock = keys.jump && !r.held && wasGround;
     r.held = keys.jump;
